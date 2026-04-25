@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7f6f3;
+  --foreground: #18181b;
+  --surface: #ffffff;
+  --surface-2: #f1f0ec;
+  --border: #e5e4df;
+  --muted: #71717a;
+  --accent: #ef4444;
+  --accent-soft: #fee2e2;
+  --success: #16a34a;
+  --success-soft: #dcfce7;
+  --shadow: 0 1px 2px rgba(16, 16, 20, 0.04),
+    0 8px 24px rgba(16, 16, 20, 0.06);
+  --shadow-lg: 0 4px 12px rgba(16, 16, 20, 0.06),
+    0 24px 48px rgba(16, 16, 20, 0.12);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0b0b0f;
+    --foreground: #fafafa;
+    --surface: #16161c;
+    --surface-2: #1f1f27;
+    --border: #2a2a33;
+    --muted: #a1a1aa;
+    --accent: #f87171;
+    --accent-soft: #3f1d1d;
+    --success: #4ade80;
+    --success-soft: #14321e;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3),
+      0 8px 24px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.35),
+      0 24px 48px rgba(0, 0, 0, 0.55);
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --font-sans: var(--font-geist-sans);
+  --font-jp: var(--font-jp);
+}
+
+html,
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-jp {
+  font-family: var(--font-jp), "Hiragino Kaku Gothic ProN", "Yu Gothic",
+    "Noto Sans JP", sans-serif;
+  font-feature-settings: "palt";
+}
+
+ruby {
+  ruby-position: over;
+  ruby-align: center;
+}
+
+rt {
+  font-size: 0.55em;
+  font-weight: 500;
+  color: var(--muted) !important;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+
+/* Add headroom so furigana glyphs don't clip into the line above. */
+.has-furigana {
+  padding-top: 0.9em;
+  line-height: 2 !important;
+}
+
+/* Flashcard 3D flip */
+.card-stage {
+  perspective: 1800px;
+}
+
+.card-flipper {
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-flipper.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-face.back {
+  transform: rotateY(180deg);
+}
+
+@keyframes card-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.card-enter {
+  animation: card-enter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+/* Subtle background gradient */
+.app-bg {
+  background:
+    radial-gradient(
+      1200px 600px at 80% -10%,
+      color-mix(in oklab, var(--accent) 8%, transparent),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 500px at -10% 110%,
+      color-mix(in oklab, var(--success) 8%, transparent),
+      transparent 60%
+    ),
+    var(--background);
+}
